@@ -25,13 +25,16 @@ class Organization {
         void PrintOrgTree(bool DeptLvl = false);
         void ExportMembersToTSV(bool DeptLvl = false);
         
-        void SearchThrough(int id);
-        void SearchThrough(string fName, string lName);
-        void SearchThrough(string jobTitle);
-        void SearchThrough(int payType);
+        ManTool::Employee SearchThrough(int id);
+        ManTool::Employee SearchThrough(string fName, string lName);
+        int SearchThroughInt(string fName, string lName);
+        ManTool::Employee SearchThrough(string jobTitle);
+        ManTool::Employee SearchThrough(int payType);
 
         void AddDept(ManTool::Department& d);
         void AddMem(ManTool::Employee& e);
+        void DelDept(int dept);
+        void DelMem(string fName, string lName);
 
         Organization ImportOrg(string filePath);
     private:
