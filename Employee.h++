@@ -4,6 +4,7 @@
 
 #include<string>
 using std::string;
+#include<compare>
 #include"Organization.h++"
 #include"Department.h++"
 
@@ -13,11 +14,15 @@ class Employee {
         explicit Employee(ManTool::Organization& currOrgObj, ManTool::Department& currDeptObj, string fName = "John",
                           string lName = "Doe", string jTitle = "N/A", int pType = 1, double pAmmt = 0.00,
                           int id = 0, int supId = -1);
-  
-    
+
+        friend bool operator==(const Employee& e1, const Employee& e2) { return e1.ID_ == e2.ID_ && e2.ID_ == e1.ID_; };
+        friend auto operator<=>(const Employee& e1, const Employee& e2) { return e1.ID_ <=> e2.ID_; };
+
         string GetEmployeeInfo(int option = 1);
         string GetLocation() { return OrgName_ + " | " + DeptName_; };
         string GetJobInfo(int option = 1);
+
+        int GetID() { return ID_; };
 
         void SetEmployeeInfo(string fName, string lName, int id);
         void SetLocation(string OrgName, string DeptName);

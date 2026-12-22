@@ -1,10 +1,16 @@
 // Copyright Ethan Nichols, 2026
+#include<iostream>
+using std::cout;
+using std::cin;
+using std::endl;
 #include<string>
 using std::string;
 #include<vector>
 using std::vector;
 #include<stdexcept>
 using std::runtime_error;
+#include<algorithm>
+using std::sort;
 #include"Organization.h++"
 #include"Department.h++"
 #include"Employee.h++"
@@ -32,12 +38,14 @@ namespace ManTool {
         OrgDescr_ = orgDescr;
     }
 
-    void Organization::AddDept(ManTool::Department& dept) {
+    void Organization::AddDept(const ManTool::Department& dept) {
         DeptList_.insert(DeptList_.end(), dept);
     }
 
-    void Organization::AddMem(ManTool::Employee& empl) {
+    void Organization::AddMem(const ManTool::Employee& empl) {
         MemList_.insert(MemList_.end(), empl);
+
+        sort(MemList_.begin(), MemList_.end(), [](const ManTool::Employee& e1, const ManTool::Employee& e2) { return e1 > e2;});
     }
 
     void Organization::DelDept(int dept) {
@@ -45,6 +53,12 @@ namespace ManTool {
     }
 
     void Organization::DelMem(string fName, string lName) {
-        MemList_.erase(MemList_.begin() + SearchThroughInt(fName, lName));
+        int foundEmployee = SearchThroughInt(fName, lName);
+
+        if (foundEmployee == -1) {
+            cout << "Employee not found" << endl;
+        } else {
+            MemList_.erase(MemList_.begin() + SearchThroughInt(fName, lName));
+        }
     }
 }

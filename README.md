@@ -20,8 +20,6 @@ I wanted to create a useful piece of software as both a learning exercise to bui
     - Department
     - Employee Name
     - Employee ID
-    - Job Title
-    - Payment Type
 + Display Your Organization Hierarchy:
   * Users are able to display their organization's hierarchy either in its entirety or by department
 + Export Data:

@@ -6,11 +6,17 @@ using std::cin;
 #include<string>
 using std::string;
 using std::to_string;
+#include<stdexcept>
+using std::runtime_error;
 #include"Employee.h++"
 #include"Organization.h++"
 
 namespace ManTool {
 Employee::Employee(ManTool::Organization& currOrgObj, ManTool::Department& currDeptObj, string fName, string lName, string jTitle, int pType, double pAmmt, int id, int supId) {
+    if (fName == "" || lName == "" || jTitle == "") {
+        throw runtime_error("Failed to create employee: invalid name/job information");
+    }
+    
     Employee::SetEmployeeInfo(fName, lName, id);
     Employee::SetLocation(currOrgObj.GetOrgName(), currDeptObj.GetDeptName());
     Employee::SetJobInfo(jTitle, pType, pAmmt, supId);

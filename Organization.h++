@@ -17,7 +17,7 @@ class Organization {
         string GetOrgName() { return OrgName_; }
         int GetEST() { return EST_; }
         string GetOrgDescr() { return OrgDescr_; }
-
+        
         void SetOrgName(string orgName);
         void SetEST(int est);
         void SetOrgDescr(string orgDescr);
@@ -28,11 +28,9 @@ class Organization {
         ManTool::Employee SearchThrough(int id);
         ManTool::Employee SearchThrough(string fName, string lName);
         int SearchThroughInt(string fName, string lName);
-        ManTool::Employee SearchThrough(string jobTitle);
-        ManTool::Employee SearchThrough(int payType);
 
-        void AddDept(ManTool::Department& d);
-        void AddMem(ManTool::Employee& e);
+        void AddDept(const ManTool::Department& d);
+        void AddMem(const ManTool::Employee& e);
         void DelDept(int dept);
         void DelMem(string fName, string lName);
 
