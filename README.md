@@ -15,11 +15,9 @@ I wanted to create a useful piece of software as both a learning exercise to bui
     - Job Title
     - Payment Type (Salary/Hourly)
     - Payment Ammount
+  *Employee profiles are made unique by their ID value, preventing duplicate additions to Organization member lists
 + Search Through Your Employees:
-  * Users are able to search through their organization(s) by the following criteria:
-    - Department
-    - Employee Name
-    - Employee ID
+  * Users are able to search through their organization's employees by ID number
 + Display Your Organization Hierarchy:
   * Users are able to display their organization's hierarchy either in its entirety or by department
 + Export Data:

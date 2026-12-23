@@ -8,6 +8,8 @@ using std::string;
 using std::to_string;
 #include<stdexcept>
 using std::runtime_error;
+#include<algorithm>
+using std::binary_search;
 #include"Employee.h++"
 #include"Organization.h++"
 

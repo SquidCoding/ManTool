@@ -18,11 +18,12 @@ class Employee {
         friend bool operator==(const Employee& e1, const Employee& e2) { return e1.ID_ == e2.ID_ && e2.ID_ == e1.ID_; };
         friend auto operator<=>(const Employee& e1, const Employee& e2) { return e1.ID_ <=> e2.ID_; };
 
-        string GetEmployeeInfo(int option = 1);
-        string GetLocation() { return OrgName_ + " | " + DeptName_; };
-        string GetJobInfo(int option = 1);
+        string GetEmployeeInfo(int option = 1) const;
+        string GetLocation() const { return OrgName_ + " | " + DeptName_; };
+        string GetJobInfo(int option = 1) const;
 
-        int GetID() { return ID_; };
+        int GetID() const { return ID_; };
+        int GetSupID() const {return SuperiorID_; };
 
         void SetEmployeeInfo(string fName, string lName, int id);
         void SetLocation(string OrgName, string DeptName);
