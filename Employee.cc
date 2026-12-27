@@ -24,7 +24,7 @@ Employee::Employee(ManTool::Organization& currOrgObj, ManTool::Department& currD
     Employee::SetJobInfo(jTitle, pType, pAmmt, supId);
 }
 
-string Employee::GetEmployeeInfo(int option) {
+string Employee::GetEmployeeInfo(int option) const {
     switch(option) {
         case 0:
             return to_string(ID_) + "_" + fName_ + "_" +lName_;
@@ -41,7 +41,7 @@ string Employee::GetEmployeeInfo(int option) {
     }
 }
 
-string Employee::GetJobInfo(int option) {
+string Employee::GetJobInfo(int option) const {
     switch(option) {
         case 1:
             return Title_ + " | Pay Structure: " + (PayType_ == 0 ? "Salary" : "Hourly") + " | " + (PayType_ == 0 ? "Annual Pay: " : "Hourly Rate: ") + std::to_string(PayAmmt_);

@@ -5,6 +5,7 @@ using std::cin;
 using std::endl;
 #include<string>
 using std::string;
+using std::getline;
 #include<vector>
 using std::vector;
 #include<stdexcept>
@@ -13,6 +14,8 @@ using std::runtime_error;
 using std::sort;
 using std::binary_search;
 using std::find;
+#include<fstream>
+using std::ifstream;
 #include"Organization.h++"
 #include"Department.h++"
 #include"Employee.h++"
@@ -99,6 +102,27 @@ namespace ManTool {
         }
 
         return MemList_[index];
+    }
+
+    ManTool::Organization Organization::ImportOrg(string filePath) {
+         ifstream file(filePath);
+
+         if (file.bad()) {
+            throw runtime_error("Failed to read file: I/O Error");
+         } else if (file.fail() && file.eof()) {
+            throw runtime_error("Failed to read file: Parse Error");
+         } else {
+            string fileLine;
+            int lineCount = 0;
+
+            while (getline(file, fileLine)) {
+                if (lineCount == 0 && fileLine != "ORGFILE") {
+                    throw runtime_error("Failed to read file: Improper formatting of .organ file");
+                }
+
+                
+            }
+         }
     }
 
 }

@@ -16,6 +16,9 @@ I wanted to create a useful piece of software as both a learning exercise to bui
     - Payment Type (Salary/Hourly)
     - Payment Ammount
   *Employee profiles are made unique by their ID value, preventing duplicate additions to Organization member lists
++ Adding Organization Departments
+  *Users can add various departments to their organization(s), complete with a name and role description for the department
+  *Users can inspect their departments to view the employees assigned to each department
 + Search Through Your Employees:
   * Users are able to search through their organization's employees by ID number
 + Display Your Organization Hierarchy:
