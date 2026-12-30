@@ -1,0 +1,17 @@
+ORG
+Organization	1987
+The Organization is an Organization that organizes
+DEPT
+C-Suite	Management
+Finance	Handles Payment and Shit
+IT	Fixes things that break
+Sales	Slinging dope, stacking bands. From the fur trade to the dope game. 1776-2026
+EMPL
+John	Doe	0	Organization	C-Suite	CEO	0	2,000,000	-2
+Alex	John	1	Organization	C-Suite	Secretary	0	50,000	0
+Jerry	Green	2	Organization	IT	Senior Cybersecurity Engineer	0	75,000	0
+Boris	Gudonov	3	Organization	IT	Junior Cybersecurity Engineer	0	70,000	2
+Norman	Schmorman	4	Organization	Finance	Head of Accounting	0	80,000	0
+Jenny	Jenny	5	Organization	Finance	Junior Accounting Specialist	0	65,000	4
+Fyodr	Vilitch	6	Organization	Sales	Head of Sales	0	100,000	0
+Alexei	Vilitch	7	Organization	Sales	Sales Representative	1	25.25	6

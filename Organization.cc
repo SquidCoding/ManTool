@@ -14,8 +14,13 @@ using std::runtime_error;
 using std::sort;
 using std::binary_search;
 using std::find;
+#include<filesystem>
+namespace fs = std::filesystem;
+using fs::path;
 #include<fstream>
 using std::ifstream;
+#include<sstream>
+using std::stringstream;
 #include"Organization.h++"
 #include"Department.h++"
 #include"Employee.h++"
@@ -106,22 +111,19 @@ namespace ManTool {
 
     ManTool::Organization Organization::ImportOrg(string filePath) {
          ifstream file(filePath);
+         path pathObj = filePath;
 
          if (file.bad()) {
             throw runtime_error("Failed to read file: I/O Error");
+         } else if (pathObj.extension() != ".organ") {
+            throw runtime_error("Failed to read file: incorrect file type");
          } else if (file.fail() && file.eof()) {
             throw runtime_error("Failed to read file: Parse Error");
          } else {
             string fileLine;
             int lineCount = 0;
 
-            while (getline(file, fileLine)) {
-                if (lineCount == 0 && fileLine != "ORGFILE") {
-                    throw runtime_error("Failed to read file: Improper formatting of .organ file");
-                }
-
-                
-            }
+            
          }
     }
 
